@@ -1,0 +1,124 @@
+---
+title: "Rapport complet d'analyse de données"
+author: "NIYIBARUTA MAITRISE"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cosmo
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+# Introduction
+
+Ce rapport présente une analyse complète des données incluant :
+
+-   Nettoyage
+-   Exploration
+-   Visualisation
+-   Modélisation
+-   Conclusion
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+library(tidyverse)
+library(ggplot2)
+library(corrplot)
+
+```
+
+# Chargement du dataset
+
+```{r}
+# Exemple avec dataset intégré
+data <- mtcars
+head(data)
+summary(data)#
+```
+
+# NETOYAGE DES DONNEES
+
+```{r}
+# Vérifier les valeurs manquantes
+colSums(is.na(data))
+
+# Conversion de variables si nécessaire
+data$cyl <- as.factor(data$cyl)
+data$gear <- as.factor(data$gear)
+```
+
+# Exploration des données
+
+## Statistiques descriptives
+
+```{r}
+summary(data)
+```
+
+##  Matrice de corrélation
+
+```{r}
+cor_matrix <- cor(select_if(data, is.numeric))
+corrplot(cor_matrix, method = "circle")
+```
+
+# Visualisation
+
+## Distribution de la consommation
+
+```         
+```
+
+```{r}
+ggplot(data, aes(x = mpg)) +   geom_histogram(bins = 10, fill = "steelblue", color = "white") +   theme_minimal() +   labs(title = "Distribution de la consommation") 
+```
+
+## Relation poids vs consommation
+
+```         
+```
+
+```{r}
+ggplot(data, aes(x = wt, y = mpg)) +   geom_point() +   geom_smooth(method = "lm") +   theme_minimal() +   labs(title = "Relation poids vs consommation") 
+```
+
+# Modélisation
+
+```         
+```
+
+```{r}
+model <- lm(mpg ~ wt + hp, data = data) 
+summary(model) 
+```
+
+## Diagnostic du modèle
+
+```         
+```
+
+```{r}
+par(mfrow = c(2,2)) 
+plot(model) 
+```
+
+# Interprétation
+
+Le modèle montre que :
+
+-    Le poids influence négativement la consommation
+
+-   La puissance moteur a également un impact significatif
+
+# Conclusion
+
+Cette analyse démontre :
+
+-    Les variables clés influençant la consommatioN
+
+-   La pertinence du modèle linéaire
+
+-   Des pistes pour des analyses futures
